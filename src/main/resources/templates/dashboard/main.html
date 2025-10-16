@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/layout}">
+
+<head>
+    <title>GRANDSUN - Dashboard Main</title>
+</head>
+
+<!--<body>-->
+    <th:block layout:fragment="content">
+        <!-- Start Content-->
+        <div class="container-fluid overflow-hidden">
+                <h5 class="m-2 pt-2">종합 발전 현황</h5>
+                <div class="row">
+                    <div class="col-xl-6">
+<!--                        <div class="card" id="zonegenstatus_spin">-->
+<!--                            <div class="card-body d-flex justify-content-center align-items-center pt-1 pb-0 px-2" style="height : 355px">-->
+<!--                                <span class="spinner-border mx-3"></span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+                        <div class="card">
+                            <div class="card-body pt-1 pb-0 px-2">
+                                <h4 class="header-title mt-1">발전현황</h4>
+                                <div class="row">
+                                    <div class="col-md-6 py-1 px-1">
+                                        <div dir="ltr">
+                                            <div id="gradient-chart" class="apex-charts pb-1"
+                                                 data-colors="#9b252d,#24344e"></div>
+                                        </div>
+                                        <div id="genstatus">
+                                            <div class="table-responsive py-1">
+                                                <table class="table dt-responsive table-nowrap text-center mt-1 mb-1">
+                                                    <tbody>
+                                                    <tr class="border-top">
+                                                        <td class="py-0">
+                                                            <span class="fs-5 fw-bold font-monospace text-dark my-1">인버터 [<strong id="ivtTotal" th:text="${genStatusDto.ivtStatusDto.ivtTotal}">5</strong>]</span>
+                                                        </td>
+                                                        <td class="py-0">
+                                                            <span class="fs-5 fw-bold font-monospace text-info my-1">가동 [<strong id="ivtOn" th:text="${genStatusDto.ivtStatusDto.ivtOn}">3</strong>]</span>
+                                                        </td>
+                                                        <td class="py-0">
+                                                        <span class="fs-5 fw-bold font-monospace my-1 text-danger">
+                                                           <a href="#" class="text-decoration-none text-danger" onclick="javascript:showModal();">
+                                                               미가동 [<strong th:text="${genStatusDto.ivtStatusDto.ivtOff}">0</strong>]
+                                                           </a>
+                                                        </span>
+                                                            <!-- Danger Alert Modal -->
+                                                            <div id="danger-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                                                                <div class="modal-dialog modal-dialog-centered modal-md">
+                                                                    <div class="modal-content modal-filled bg-danger">
+                                                                        <div class="modal-body p-4">
+                                                                            <div class="text-center">
+                                                                                <h4 class="my-3">미가동 인버터 목록</h4>
+                                                                                <i th:if="${#lists.isEmpty(genStatusDto.ivtStatusDto.listStop)}"
+                                                                                   class="ri-close-circle-line h1"></i>
+                                                                                <p th:unless="${#lists.isEmpty(genStatusDto.ivtStatusDto.listStop)}"
+                                                                                   class="my-0" th:each="ivtStatus : ${genStatusDto.ivtStatusDto.listStop}" th:text="${ivtStatus}"></p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div><!-- /.modal-content -->
+                                                                </div><!-- /.modal-dialog -->
+                                                            </div><!-- /.modal -->
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                            <div class="table-responsive">
+                                                <table class="table dt-responsive border-top nowrap text-center">
+                                                    <thead class="table-light">
+                                                    <tr>
+                                                        <th class="py-1"><h5 class="py-0 my-0">DC 입력</h5></th>
+                                                        <th class="py-1"><h5 class="py-0 my-0">AC 출력</h5></th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr>
+                                                        <td class="py-1"><h5 class="py-0 my-0" id="sIn" th:text="|${genStatusDto.genOutputDto.inv} V / ${genStatusDto.genOutputDto.ina} A|">514V / 0.8A</h5></td>
+                                                        <td class="py-1"><h5 class="py-0 my-0" id="sOut" th:text="|${genStatusDto.genOutputDto.outv} V / ${genStatusDto.genOutputDto.outa} A|">390V / 0.3A</h5></td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                                <input type="hidden" name="genstatusoutp" id="genstatusoutp" th:value="${genStatusDto.genOutputDto.outp}">
+                                                <input type="hidden" name="genstatustotalco2" id="genstatustotalco2" th:value="${genStatusDto.genOutputDto.totalco2}">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 px-1" id="genpower">
+                                        <div class="table-responsive mb-1">
+                                            <table class="table dt-responsive border-top nowrap text-center mt-0 mb-0">
+                                                <thead class="table-light">
+                                                <tr>
+                                                    <th class="py-0"><h4>전일 발전</h4></th>
+                                                    <th class="py-0"><h4>금일 발전</h4></th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr>
+                                                    <td class="py-0">
+                                                        <h5><strong id="prevcpg" th:text="${#numbers.formatDecimal(genPowerDto.prevcpg, 1, 'COMMA', 1, 'POINT')}">27.7</strong> kWh /
+                                                            <strong id="prevgentime" th:text="${genPowerDto.prevgentime}">0.3</strong> h</h5>
+                                                    </td>
+                                                    <td class="py-0">
+                                                        <h5><strong id="todaycpg" th:text="${#numbers.formatDecimal(genPowerDto.todaycpg, 1, 'COMMA', 1, 'POINT')}">1.2</strong> kWh /
+                                                            <strong id="todaygentime" th:text="${genPowerDto.todaygentime}">0.0</strong> h</h5>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="table-responsive pb-3">
+                                            <table class="table table-nowrap table-striped border rounded-5 my-0">
+                                                <tbody>
+                                                <tr>
+                                                    <td class="py-1">
+                                                        <h5 class="font-14 my-1 fw-bold font-monospace">설비 용량</h5>
+                                                    </td>
+                                                    <td class="py-1 text-end">
+                                                        <h5 class="font-14 my-1 fw-bold" ><strong id="genstatuscapacity" th:text="${#numbers.formatDecimal(genPowerDto.capacity, 1, 'COMMA', 2, 'POINT')}"> 97.9</strong> kW</h5>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="py-1">
+                                                        <h5 class="font-14 my-1 fw-bold font-monospace">금월 발전</h5>
+                                                    </td>
+                                                    <td class="py-1 text-end">
+                                                        <h5 class="font-14 my-1 fw-normal"><strong id="monthcpg" th:text="${#numbers.formatDecimal(genPowerDto.monthcpg, 1, 'COMMA', 2, 'POINT')}">3.3</strong> MWh /
+                                                            <strong id="monthgentime" th:text="${genPowerDto.monthgentime}">2.2</strong> h</h5>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="py-1">
+                                                        <h5 class="font-14 my-1 fw-bold font-monospace">금년 발전</h5>
+                                                    </td>
+                                                    <td class="py-1 text-end">
+                                                        <h5 class="font-14 my-1 fw-normal"><strong id="yearcpg" th:text="${#numbers.formatDecimal(genPowerDto.yearcpg, 1, 'COMMA', 2, 'POINT')}">32.0</strong> MWh /
+                                                            <strong id="yeargentime" th:text="${genPowerDto.yeargentime}">3.1</strong> h</h5>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="py-1">
+                                                        <h5 class="font-14 my-1 fw-bold font-monospace">누적 발전</h5>
+                                                    </td>
+                                                    <td class="py-1 text-end">
+                                                        <h5 class="font-14 my-1 fw-normal"><strong id="accmcpg" th:text="${#numbers.formatDecimal(genPowerDto.accmcpg, 1, 'COMMA', 2, 'POINT')}">812</strong> MWh</h5>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="py-1">
+                                                        <h5 class="font-14 my-1 fw-bold font-monospace">CO₂ 저감량</h5>
+                                                    </td>
+                                                    <td class="py-1 text-end">
+                                                        <h5 class="font-14 my-1 fw-normal"><strong id="totalco2"></strong> tCO₂eq / MWh</h5>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div> <!-- end table-responsive-->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body-->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col-->
+
+                    <div class="col-xl-6">
+                        <div class="card">
+                            <div class="card-body py-1 px-1" style="height:353px">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <h4 class="header-title px-1 mt-1">인버터별 발전현황</h4>
+                                    </div>
+                                    <div class="col-7 text-end">
+                                        <h4 class="header-title mt-1">저장시간 : <span id="evtdatme"></span></h4>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="scroll-vertical-datatable" class="table table-striped text-center nowrap w-100 p-0" style="width:100%">
+                                            <thead class="table-dark">
+                                            <tr>
+                                                <th>발전소명</th>
+                                                <th>국번</th>
+                                                <th>INP(kW)</th>
+                                                <th>OUTP(kW)</th>
+                                                <th>금일발전량(kWh)</th>
+                                                <th>누적발전량(MWh)</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="ivtgenstatus" style="font-family: Abel; letter-spacing : -1.2px;" class="h5 p-0 my-0 fw-bolder">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body-->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col-->
+                </div>
+                <!-- end row-->
+
+                <div class="row">
+                    <div class="col-xl-6">
+                        <div class="card">
+                            <div class="card-body py-1 px-1">
+                                <h4 class="header-title px-1 mt-1">발전현황 그래프</h4>
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <ul class="nav nav-pills bg-nav-pills nav-justified mb-2 text-nowrap">
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:genchart.update(pwrNo, 1, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="false"
+                                                   class="nav-link rounded-0 active">
+                                                    <span class="d-md-block">일간</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:genchart.update(pwrNo, 2, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="true"
+                                                   class="nav-link rounded-0">
+                                                    <span class="d-md-block">주간</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:genchart.update(pwrNo, 3, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="false"
+                                                   class="nav-link rounded-0">
+                                                    <span class="d-md-block">월간</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:genchart.update(pwrNo, 4, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="false"
+                                                   class="nav-link rounded-0">
+                                                    <span class="d-md-block">연간</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-1">
+
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <input class="form-control text-center" type="date" name="startDateGen" id="startDateGen" th:value="${startDateGen}">
+                                            <span class="input-group-text"> ~ </span>
+                                            <input class="form-control text-center" type="date" name="endDateGen" id="endDateGen" th:value="${endDateGen}">
+                                            <button class="btn btn-primary" id="btnSelGen" th:onclick="javascript:genchart.update(pwrNo, 0, nowDate);">조회</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="px-0" dir="ltr" id="genchart">
+                                    <div id="line-column-mixed" class="apex-charts" data-colors="#727cf5,#0acf97"></div>
+                                </div>
+                            </div> <!-- end card body-->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col-->
+
+                    <div class="col-xl-6">
+                        <div class="card">
+                            <div class="card-body py-1 px-1">
+                                <h4 class="header-title px-1 mt-1">인버터별 발전현황 그래프</h4>
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <ul class="nav nav-pills bg-nav-pills nav-justified mb-2 text-nowrap">
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:ivtgenchart.update(pwrNo, 1, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="false"
+                                                   class="nav-link rounded-0 active">
+                                                    <span class="d-md-block">일간</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:ivtgenchart.update(pwrNo, 2, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="true"
+                                                   class="nav-link rounded-0">
+                                                    <span class="d-md-block">주간</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:ivtgenchart.update(pwrNo, 3, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="false"
+                                                   class="nav-link rounded-0">
+                                                    <span class="d-md-block">월간</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="#" th:onclick="javascript:ivtgenchart.update(pwrNo, 4, nowDate);"
+                                                   data-bs-toggle="tab" aria-expanded="false"
+                                                   class="nav-link rounded-0">
+                                                    <span class="d-md-block">연간</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-1">
+
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <input class="form-control text-center" type="date" name="startDateIvt" id="startDateIvt" th:value="${startDateIvt}">
+                                            <span class="input-group-text"> ~ </span>
+                                            <input class="form-control text-center" type="date" name="endDateIvt" id="endDateIvt" th:value="${endDateIvt}">
+                                            <button class="btn btn-primary" id="btnSelIvt" th:onclick="javascript:ivtgenchart.update(pwrNo, 0, nowDate);">조회</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="px-0 overflow-y-visible" dir="ltr" id="ivtgenchart">
+                                    <div id="revenue-chart" class="apex-charts" data-colors="#727cf5,#0acf97"></div>
+                                </div>
+                            </div> <!-- end card body-->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col-->
+                </div>
+
+        </div> <!-- container -->
+
+
+    </th:block>
+
+    <th:block layout:fragment="include">
+        <!-- Apex Chart js -->
+        <script src="/assets/vendor/apexcharts/apexcharts.min.js"></script>
+
+        <!-- Chart js -->
+<!--        <script src="../assets/vendor/chart.js/chart.min.js"></script>-->
+<!--        <script src="../js/common.js"></script>-->
+<!--        <script src="../js/module.js"></script>-->
+    </th:block>
+
+    <th:block layout:fragment="script">
+        <script th:inline="javascript">
+
+            pwrNo = localStorage.getItem("pwrNo");
+            nowDate = localStorage.getItem("nowDate");
+            // console.log("MAIN - PWRNO : ", pwrNo, " / NOW DATE : ", nowDate);
+
+            let mainTimer; // 인터벌 타이머 변수
+            let genstatus = new GenStatus(IDS.GRADIENT, gradient);
+            let ivtgenstatus = new IvtGenStatus(IDS.DATATABLE, maintable, IDS.LOADMODAL);
+            let genchart = new GenChart(IDS.MIXED, mixed);
+            let ivtgenchart = new IvtGenChart(IDS.MULTILINE, multiLine);
+
+            function showModal() {
+                $("#danger-alert-modal").modal('show');
+            }
+
+            function update(bInit = true) {
+                // genstatus.update(pwrNo, nowDate);
+                ivtgenstatus.update(pwrNo, nowDate, bInit);
+                // 파라미터 순서 바꾸기(select 를 맨뒤로 해서 값이 없으면 내부값을 사용)
+                genchart.update(pwrNo, genchart.select, nowDate);
+                ivtgenchart.update(pwrNo, ivtgenchart.select, nowDate);
+                genstatus.update(pwrNo, nowDate);
+            }
+
+            function updateChart(select) {
+                genchart.update(pwrNo, select, nowDate);
+            }
+
+            function updateIvtChart(select) {
+                ivtgenchart.update(pwrNo, select, nowDate);
+            }
+
+            $(document).ready(function() {
+                console.log("ready");
+                update();
+                mainTimer = setInterval(() => update(), 1000 * 60 * 1);
+            });
+
+            $(window).on("beforeunload", function() {
+                clearInterval(mainTimer);
+            });
+
+        </script>
+    </th:block>
+<!--</body>-->
+<th:block layout:fragment="includecss">
+    <link href="/css/main.css" rel="stylesheet" type="text/css" />
+</th:block>
+</html>

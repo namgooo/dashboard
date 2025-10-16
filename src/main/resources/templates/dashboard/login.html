@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      data-layout-mode="detached" data-bs-theme="dark" data-topbar-color="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="content-language" content="ko" />
+
+    <!-- App favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="/manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#ffffff"/>
+    <meta name="theme-color" content="#ffffff"/>
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <title>Log In - Grandsun Dashboard</title>
+
+    <!-- Theme Config Js -->
+    <script src="/assets/js/hyper-config.js"></script>
+
+    <!-- App css -->
+    <link href="/assets/css/app-modern.min.css" rel="stylesheet" type="text/css" id="app-style"/>
+
+    <!-- Icons css -->
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css"/>
+
+    <link href="/css/style.css" rel="stylesheet" type="text/css"/>
+
+    <meta name="description" content="(주)GRANDSUN 은 믿을 수 있는 국가대표 태양광 기업입니다. 그랜드썬은 고객님들에게 실시간 태양광 발전소 모니터링(대시보드) 웹서비스를 제공합니다." />
+    <meta name="keywords" content="태양광, GRANDSUN, 그랜드썬, 탄소중립, 태양광발전, 전력중개사업" />
+    <meta name="author" content="(주)GRANDSUN" />
+    <meta property="og:site_name" content="GrandSun Dashboard" />
+    <meta property="og:title" content="(주)GRANDSUN - 믿을 수 있는 국가대표 태양광 기업" />
+    <meta property="og:description" content="(주)GRANDSUN 은 믿을 수 있는 국가대표 태양광 기업입니다. 그랜드썬은 고객님들에게 실시간 태양광 발전소 모니터링(대시보드) 웹서비스를 제공합니다." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dashboard.itsmore.co.kr/" />
+    <meta property="og:image" content="/images/thumbnail.png"/>
+    <meta property="og:description" content="GrandSun Dashboard" />
+</head>
+
+<body class="authentication-bg pb-0">
+    <div class="auth-fluid position-relative">
+        <!--Auth fluid left content -->
+        <div class="auth-fluid-form-box position-absolute end-0 h-100">
+            <div class="card-body d-flex flex-column h-50 gap-4">
+
+                <!-- Logo -->
+                <div class="auth-brand text-center text-lg-center mt-5">
+                    <a href="https://gseng.org/" class="logo-dark">
+                        <span><img src="/images/more.png" alt="logo" height="150"></span>
+                    </a>
+                    <a href="https://gseng.org/" class="logo-light">
+                        <span><img src="/images/more.png" alt="logo" height="150"></span>
+                    </a>
+                </div>
+
+                <div class="my-auto">
+                    <!-- title-->
+                    <h3 class="text-center mt-0">로그인</h3>
+                    <h5 class="text-center mb-4">아이디와 비밀번호를 입력하세요.</h5>
+
+                    <!-- form -->
+                    <form action="/dashboard/login" method="post" id="loginForm">
+                        <div class="mb-3">
+                            <label for="username" class="form-label"><h5 class="py-0 my-0">아이디</h5></label>
+                            <input class="form-control" type="id" name="username" id="username" placeholder="아이디를 입력하세요." autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <span class="float-end fw-bold font-11 mt-1">비밀번호를 잊어버리셨나요? <a href="#" tabindex="-1">문의하기</a></span>
+                            <label for="password" class="form-label"><h5 class="py-0 my-0">비밀번호</h5></label>
+                            <input class="form-control" type="password" name="password" id="password"
+                                   placeholder="비밀번호를 입력하세요.">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" name="remember-me" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe"><h5 class="py-0 my-0">아이디 저장</h5>
+                                </label>
+                            </div>
+                        </div>
+                        <div th:if="${param.error}" class="alert alert-danger text-center">
+                            사용자 아이디 또는 비밀번호가 일치하지 않습니다. 확인 후 다시 로그인 바랍니다.
+                        </div>
+                        <div class="d-grid mb-0 text-center">
+                            <button class="btn btn-primary fw-bold" id="btnLogin" type="submit"><i class="mdi mdi-login"></i>로그인</button>
+                        </div>
+                    </form>
+                    <!-- end form-->
+                    <!-- social-->
+                    <div class="text-center mt-1">
+                        <span class="fw-bold font-11">서비스가 궁금하신가요? <a href="#">문의하기</a></span>
+                    </div>
+                </div>
+            </div> <!-- end .card-body -->
+        </div>
+        <!-- end auth-fluid-form-box-->
+    </div>
+    <!-- end auth-fluid-->
+
+
+    <!-- Vendor js -->
+    <script src="/assets/js/vendor.min.js"></script>
+
+    <!-- App js -->
+    <script src="/assets/js/app.min.js"></script>
+
+    <script type="text/javascript">
+        function getCookie(name) {
+            var value = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+            return value ? value[2] : null;
+        }
+
+        function setCookie(name, value) {
+            var date = new Date();
+            date.setDate(date.getDate() + 365);
+            document.cookie = name + '=' + value + ';expires=' + date.toUTCString() + ';path=/';
+        }
+
+        function deleteCookie(name) {
+            document.cookie = name + '=; expires=Thu, 15 July 1982 00:00:10 GMT;';
+        }
+
+        function checkRememberMe() {
+            if ($("#rememberMe").prop("checked")) {
+                setCookie("rememberMe", true);
+                setCookie("username", $("#username").val());
+                console.log("rememberMe Set True");
+            }
+            else {
+                deleteCookie("rememberMe");
+                deleteCookie("username");
+                console.log("rememberMe Set False");
+            }
+        }
+
+        $(document).ready(function() {
+            localStorage.clear();
+            var bCheck = getCookie("rememberMe");
+            $("#rememberMe").prop("checked", bCheck);
+            var name = getCookie("username");
+            if (name.length > 0) {
+                $("#username").val(name);
+                $("#password").focus();
+            }
+            // console.log("CHECKED : " + bCheck + " / NAME : " + name);
+        });
+
+        $("#rememberMe").click(function() {
+            // checkRememberMe();
+        });
+
+        $("#btnLogin").click(function(event) {
+            // 아이디 & 비밀번호 입력 확인 함수.. 현재 사용 안함.
+            checkRememberMe();
+            return;
+
+            if ($("#username").val().length === 0) {
+                alert("아이디를 입력해주세요.");
+                event.preventDefault();
+                return;
+            }
+
+            if ($("#password").val().length === 0) {
+                alert("비밀번호를 입력해주세요.");
+                event.preventDefault();
+                return;
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

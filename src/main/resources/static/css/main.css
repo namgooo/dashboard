@@ -1,0 +1,23 @@
+.apexcharts-tooltip-series-group.apexcharts-active, .apexcharts-tooltip-series-group:last-child {
+    padding-bottom: 1px;
+}
+
+.apexcharts-tooltip-y-group {
+    padding : 0px 0 0px;
+    margin : 0;
+}
+
+.apexcharts-legend {
+    padding : 0 0px;
+}
+
+.apexcharts-legend-text {
+    padding-left : 1px;
+    margin-left : -5px;
+}
+
+.apexcharts-tooltip,
+.apexcharts-tooltip.active,
+.apexcharts-marker {
+   transition: none;
+}

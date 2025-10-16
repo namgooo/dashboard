@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/layout}">
+
+<head>
+    <title>GRANDSUN - Dashboard Detail</title>
+</head>
+
+<!--<body>-->
+    <th:block layout:fragment="content">
+        <!-- Start Content-->
+        <div class="container-fluid">
+            <!-- start page title -->
+            <div>
+                <div class="h5 px-1 pt-2 my-2">발전 상세 데이터</div>
+            </div>
+            <div class="row">
+                <div class="col-xl-3">
+                    <ul class="nav nav-pills bg-nav-pills nav-justified mb-2 text-nowrap">
+                        <li class="nav-item">
+                            <a href="#" th:onclick="javascript:updateDetail(1);"
+                               data-bs-toggle="tab" aria-expanded="false"
+                               class="nav-link rounded-0 active">
+                                <span class="d-md-block">일간</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" th:onclick="javascript:updateDetail(2);"
+                               data-bs-toggle="tab" aria-expanded="true"
+                               class="nav-link rounded-0">
+                                <span class="d-md-block">주간</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" th:onclick="javascript:updateDetail(3);"
+                               data-bs-toggle="tab" aria-expanded="false"
+                               class="nav-link rounded-0">
+                                <span class="d-md-block">월간</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" th:onclick="javascript:updateDetail(4);"
+                               data-bs-toggle="tab" aria-expanded="false"
+                               class="nav-link rounded-0">
+                                <span class="d-md-block">연간</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-xl-3">
+                    <div class="input-group mb-2">
+                        <input class="form-control text-center" type="date" name="startDate" id="startDate" th:value="${startDate}">
+                        <span class="input-group-text"> ~ </span>
+                        <input class="form-control text-center" type="date" name="endDate" id="endDate" th:value="${endDate}">
+                        <button class="btn btn-primary" id="btnSel" th:onclick="javascript:updateDetail(0);">조회</button>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+
+                </div>
+                <div class="col-xl-3">
+                    <div class="d-grid mb-2">
+                        <button class="btn btn-soft-secondary py-0" id="btnReport" onclick="javascript:reportDetail(pwrNo);" >
+                            <i class="ri-file-excel-2-fill align-middle fs-3 text-success"></i>
+                            <span class="fw-bold fs-5 px-1 align-middle text-nowrap">상세 데이터 파일 다운로드</span>
+                        </button>
+
+<!--                        <button class="btn btn-soft-secondary py-0" onclick="javascript:rawDetail.reportModal();" >-->
+<!--                            <i class="ri-file-excel-2-fill align-middle fs-3 text-success"></i>-->
+<!--                            <span class="fw-bold fs-5 px-1 align-middle text-nowrap">발전 보고서 파일 다운로드</span>-->
+<!--                        </button>-->
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" name="currentDate" id="currentDate" th:value="${currentDate}">
+            <input type="hidden" name="currentDour" id="currentHour" th:value="${currentHour}">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body py-1 px-1">
+                            <table id="scroll-vertical-datatable" class="table table-striped text-center row-border order-column nowrap py-0" style="width:100%">
+                                <thead class="table-dark">
+                                <tr class="px-1">
+                                    <th class="px-0">발전소명</th>
+                                    <th class="px-1">국번</th>
+                                    <th class="px-0">저장시간</th>
+                                    <th class="px-0">INV(V)</th>
+                                    <th class="px-0">INA(A)</th>
+                                    <th class="px-0">INP(kW)</th>
+                                    <th class="px-0">OUTV(V)</th>
+                                    <th class="px-0">OUTA(A)</th>
+                                    <th class="px-0">OUTP(kW)</th>
+                                    <th class="px-0">역률/주파수</th>
+                                    <th class="px-1">금일발전량(kWh)</th>
+                                    <th class="px-1">누적발전량(MWh)</th>
+                                    <th class="px-1">IVT_EC</th>
+                                    <th class="px-1">RTU_EC</th>
+                                </tr>
+                                </thead>
+                                <tbody id="ivtrawdetail" style="font-family: Abel; letter-spacing : -1.2px;" class="fs-5 px-0 fw-bolder">
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- end card body-->
+                    </div>
+                    <!-- end card -->
+                </div>
+            </div>
+        </div> <!-- container -->
+
+
+
+
+
+
+    </th:block>
+
+    <th:block layout:fragment="include">
+
+<!--        <script src="../js/detail.js"></script>-->
+    </th:block>
+
+    <th:block layout:fragment="script">
+        <script th:inline="javascript">
+            pwrNo = localStorage.getItem("pwrNo");
+            nowDate = localStorage.getItem("nowDate");
+            // console.log("DETAIL - PWRNO : ", pwrNo, " / NOW DATE : ", nowDate);
+
+            let rawDetail = new RawDetail(IDS.DATATABLE, detailtable, IDS.LOADMODAL, [[${currentDate}]], [[${currentHour}]]);
+
+            // 발전소가 바뀌면 bInit = false 로 전달이 되고 false 일 경우 currentDate, currentHour 를 변경해줘야 함.
+            function update(bInit = true) {
+                // console.log("UPDATE DETAIL - PWRNO : ", pwrNo, " / NOW DATE : ", nowDate);
+                rawDetail.update(pwrNo, rawDetail.select, nowDate);
+            }
+
+            function updateDetail(select) {
+                rawDetail.update(pwrNo, select, nowDate);
+            }
+
+            function reportDetail(pwrNo) {
+                rawDetail.report(pwrNo, nowDate);
+            }
+
+            $(document).ready(function() {
+                console.log("ready");
+                update(RANGE.DAY);
+            });
+
+        </script>
+    </th:block>
+<!--</body>-->
+
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <th:block th:fragment="navbar">
+        <div class="navbar-custom">
+            <div class="container-md-fluid">
+                <div class="topbar d-flex justify-content-between align-items-center flex-wrap">
+                    <div class="card shadow-none bg-transparent py-0 my-0">
+                        <div class="card-body d-flex justify-content-beteween text-light text-nowrap px-0 py-0 my-0">
+                            <!-- Topbar Brand Logo -->
+                            <div class="">
+                                <div class="logo-topbar px-0">
+                                    <!-- Logo light -->
+                                    <a href="/dashboard/main" class="logo-light">
+                                        <span><img src="/images/more.png" alt="logo" height="70"></span>
+                                    </a>
+
+                                    <!-- Logo Dark -->
+                                    <a href="/dashboard/main" class="logo-dark">
+                                        <span><img src="/images/more.png" alt="logo" height="70"></span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="px-1">
+                                <div class="h3" th:text="${cstnm}">MORE 태양광 발전소</div>
+                                <div class="h5 card-text" th:text="${cstaddr}">주소 : 부산광역시 체육공원로 6번길 109</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card shadow-none text-center text-dark text-nowrap py-0 px-0 my-0 mx-1" id="weadayhis">
+                        <div class="card-body d-flex justify-content-center align-items-center text-nowrap py-1">
+                            <div class="h4 px-1 mx-1">
+                                <img th:src="${weadayhisDto.sky}" alt="날씨" height="24">
+                                <strong class="align-middle fs-3 px-1" th:text="${weadayhisDto.tempval}"></strong>°C
+                            </div>
+                            <div class="h4 px-1 mx-1">
+                                <img src="/images/weather/rainval.svg" alt="강수량" height="22">
+                                <strong class="align-middle fs-3 px-1" th:text="${weadayhisDto.rainval}"></strong>mm
+                            </div>
+                            <div class="h4 px-1 mx-1">
+                                <img src="/images/weather/humidity.svg" alt="습도" height="22">
+                                <strong class="align-middle fs-3 px-1" th:text="${weadayhisDto.windval}"></strong>m/s
+                            </div>
+                        </div>
+                        <input type="hidden" name="nowdate" id="nowdate" th:value="${weadayhisDto.evtdate}">
+                        <input type="hidden" name="nowtime" id="nowtime" th:value="${weadayhisDto.evthour}">
+                    </div> <!-- end card-box-->
+                    <div class="topbar-menu px-1 py-0 my-0 mx-0">
+                        <ul class="topbar-menu d-flex justify-content-center gap-3 display-6 px-0">
+                            <li class="nav-link">
+                                <a th:if="${request.requestURI.equals('/dashboard/main')}" class="nav-link" href="/dashboard/detail"
+                                   data-bs-toggle="tooltip" data-bs-placement="bottom" title="상세 페이지">
+                                    <i class="ri-file-text-fill fw-bold"></i>
+                                </a>
+                                <a th:unless="${request.requestURI.equals('/dashboard/main')}" class="nav-link" href="/dashboard/main"
+                                   data-bs-toggle="tooltip" data-bs-placement="bottom" title="메인 페이지">
+                                    <i class="ri-home-8-fill fw-bold"></i>
+                                </a>
+                            </li>
+                            <li class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="보고서 출력">
+                                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#reportmodal">
+                                    <i class="ri-file-excel-2-fill"></i>
+                                </a>
+                            </li>
+                            <li class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="회사정보">
+                                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#right-modal">
+                                    <i class="ri-group-fill fw-bold"></i>
+                                </a>
+                            </li>
+                            <li class="nav-link" id="light-dark-mode"
+                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="테마모드">
+                                <i class="ri-moon-line fw-bold"></i>
+                            </li>
+                            <li class="nav-link" sec:authorize="isAuthenticated()"
+                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="로그아웃">
+                                <a class="nav-link" href="#" th:onclick="javascript:logout();">
+                                    <i class="ri-logout-box-r-line fw-bold"></i>
+                                </a>
+                            </li>
+                        </ul>
+                                                        <!-- Data Layout Mode - Fluid .. 선택 이벤트가 있어야만 Mode 변경 가능해서 삽입 -->
+                        <!--                            <input class="form-check-input" type="radio" name="data-layout-mode" id="layout-mode-fluid" value="fluid">-->
+                        <!--                            <input class="form-check-input" type="radio" name="data-layout-mode" id="layout-mode-detached" value="detached">-->
+                        <!--                            <button type="button" class="btn btn-light w-100" id="reset-layout">Reset</button>-->
+                        <input type="hidden" name="data-layout-mode" id="layout-mode-detached" value="detached">
+                        <!--                            <input class="form-check-input" type="radio" name="data-sidenav-size" id="leftbar-size-default" value="default">-->
+                        <!--                            <input class="form-check-input" type="radio" name="data-sidenav-size" id="leftbar-size-fullscreen" value="fullscreen">-->
+                        <input type="hidden" name="data-sidenav-size" id="leftbar-size-fullscreen" value="fullscreen">
+                    </div>
+                </div>
+
+                <!-- 추후 발전소 개별 작업 들어갈때 적용 -->
+                <div class="border bg-light">
+                    <div class="navbar navbar-expand-lg topbar pt-3 pb-0 d-flex flex-wrap justify-content-left align-items-end text-nowrap">
+                        <div class="container-fluid">
+                            <div class="pt-0 pb-3">
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                            </div>
+                            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                                <ul class="nav nav-pills bg-nav-pills nav-justified rounded-top-2">
+                                    <li class="nav-item bg-transparent" th:each="pwrDto, status : ${mapPwrDtos}">
+                                        <a th:onclick="javascript:updatePwr([[${pwrDto.key}]]);"
+                                           data-bs-toggle="tab" aria-expanded="false"
+                                           th:id="${pwrDto.key}" class="nav-link border border-bottom-0 rounded-0 rounded-top-2" href="#"
+                                           th:text="${pwrDto.value.pwrnm}">
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Modal -->
+        <div id="right-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-sm modal-right">
+                <div class="modal-content">
+                    <div class="modal-header border-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Header -->
+                        <header id="header_sub" class="h4 justify-content-between row align-items-center">
+                            <b>회사정보<i class="ri-information-line text-info align-middle px-1"></i></b>
+                        </header>
+                        <div class="">
+                            <!--회사소개 -->
+                            <div class="mt-4">
+                                <h4 class="title">상호</h4>
+                                <p><b>(주)그랜드썬기술단</b></p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h4 class="title">대표</h4>
+                                <p><b>위난구</b></p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h4 class="title">이메일</h4>
+                                <p><b><a class="text-decoration-none" href="mailto:gseng6@gsmail.kr" target="_blank">gseng6@gsmail.kr</a></b></p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h4 class="title">주소</h4>
+                                <p class="mb-2 font-1"><b>중부지사</b><br>경기도 안성시 삼죽면 삼죽로 205-41, 용월산업단지</p>
+                                <p class="font-1"><b>남부지사</b><br>부산광역시 강서구 체육공원로 6번길 109 (대저1동)</p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h4 class="title">홈페이지</h4>
+                                <p><b><a class="text-decoration-none" href="https://gseng.org/" target="_blank">https://gseng.org/</a></b></p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h4 class="title">사업자등록번호</h4>
+                                <p><b>409-86-10941</b></p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h4 class="title">대표전화</h4>
+                                <p><a href="tel:1800-8513" class=""><b>1800-8513</b> </a></p>
+                                <p class="font-1">평일 08:00~17:30(토·일요일 휴무)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+        <!-- Loading Modal -->
+        <div inert class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content bg-transparent">
+                    <button class="btn border-0 text-secondary fs-4 fw-bolder" type="button" disabled>
+                        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                        Loading...
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center modal -->
+        <div class="modal fade rounded-4" id="reportmodal" tabindex="-1" role="dialog" aria-labelledby="primary-header-modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered rounded-4">
+                <div class="modal-content rounded-4 shadow-sm">
+                    <div class="modal-header header-primary rounded-top-3">
+                        <h4 class="modal-title text-white">발전 보고서 서식 지정</h4>
+                        <button type="button" class="btn text-white fs-3 py-0 my-0" data-bs-dismiss="modal">X</button>
+                    </div>
+                    <form action="/dashboard/nav/report" method="post" id="reportform">
+                        <div class="modal-body">
+                            <div class="p-2">
+                                <div class="h5">발전소 선택</div>
+                                <div class="d-flex justify-content-between border rounded-3 p-2">
+                                    <div class="form-check form-check-inline me-0" th:each="pwrDto, status : ${mapPwrDtos}">
+                                        <input type="radio" class="form-check-input" name="pwrno" th:id="|pwrno${pwrDto.key}|" th:value="${pwrDto.key}" th:checked="${status.first}">
+                                        <label class="form-check-label" th:for="|pwrno${pwrDto.key}|" th:text="${pwrDto.key > 0 ? pwrDto.value.pwrnm : '발전소 그룹'}">발전소 그룹</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-2">
+                                <div class="h5">데이터 추출 단위</div>
+                                <div class="d-flex justify-content-start border rounded-3 py-2 px-3">
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" name="unitType" value="발전소 단위">
+                                        <label class="form-check-label">발전소 단위</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" name="unitType" value="인버터 단위">
+                                        <label class="form-check-label">인버터 단위</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="p-2">
+                                <div class="h5">인버터 단위</div>
+                                <div class="d-flex justify-content-between border rounded-3 py-2 px-3">
+
+                                </div>
+                            </div>
+                            <div class="p-2">
+                                <div class="h5">기간 선택</div>
+                                <div class="border rounded-3 py-2 px-3">
+                                    <div class="input-group input-group-inline">
+                                        <input class="form-control text-center" type="date" name="reportStart" id="reportStart" th:value="${today}">
+                                        <span class="input-group-text fw-bold fs-4"> ㅡ </span>
+                                        <input class="form-control text-center" type="date" name="reportEnd" id="reportEnd" th:value="${today}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-2">
+                                <div class="h5">데이터 유형</div>
+                                <div class="d-flex justify-content-between border rounded-3 py-2 px-3">
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" id="dataType1" name="dataType" class="form-check-input" value="raw" checked>
+                                        <label class="form-check-label" for="dataType1">전체</label>
+                                        <i class="ri-question-line align-middle" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="3개월 이하 기간 선택 권장 / 6개월 초과 추출 불가"></i>
+<!--                                        <span class="badge badge-outline-dark rounded-pill ">?</span>-->
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" id="dataType2" name="dataType" class="form-check-input" value="hour">
+                                        <label class="form-check-label" for="dataType2">시간대별</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" id="dataType3" name="dataType" class="form-check-input" value="day">
+                                        <label class="form-check-label" for="dataType3">일별</label>
+                                    </div>
+                                    <div class="form-check form-check-inline me-0">
+                                        <input type="radio" id="dataType4" name="dataType" class="form-check-input" value="month">
+                                        <label class="form-check-label" for="dataType4">월별</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" id="btnReport" onclick="javascript:submitReport();" class="btn btn-primary fw-bold">
+                                <span id="workReport" class="spinner-border spinner-border-sm mx-3"></span>
+                                <span id="stopReport" class="fw-bold">추출하기</span>
+                            </button>
+                            <button type="button" class="btn btn-light fw-bold" data-bs-dismiss="modal">닫기</button>
+                        </div>
+                    </form>
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+
+        <script src="/js/common.js"></script>
+        <script src="/js/module.js"></script>
+
+        <script th:inline="javascript">
+            pwrNo = localStorage.getItem("pwrNo");
+            if (!pwrNo) {
+                pwrNo = [[${pwrno}]];
+                localStorage.setItem("pwrNo", pwrNo);
+            }
+
+            nowDate = localStorage.getItem("nowDate");
+            if (!nowDate) {
+                nowDate = [[${today}]];
+                localStorage.setItem("nowDate", nowDate);
+            }
+
+            let navbarTimer; // 인터벌 타이머 변수
+            let weaday = new Weather(nowDate);
+            let report = new Report(nowDate);
+
+            function logout() {
+                localStorage.clear();
+                location.href = "/dashboard/logout";
+            }
+
+            function activePwrNo() {
+                // const pwrNo = localStorage.getItem("pwrNo");
+                if ($("#" + pwrNo).length > 0)
+                    $("#" + pwrNo).addClass("active");
+            }
+
+            function updateWeather() {
+                // console.log("WEATHER DATE : ", nowDate, " / ", weaday.today);
+                pwrNo = localStorage.getItem("pwrNo");
+                weaday.update(pwrNo);
+                setTimeout(function () {
+                    if (nowDate !== weaday.today) {
+                        console.log("CHANGE DATE : ", nowDate, " / ", weaday.today);
+                        nowDate = weaday.today;
+                        localStorage.setItem("nowDate", nowDate);
+                    }
+                }, 250);
+            }
+
+            function updatePwr(pwrno) {
+                pwrNo = pwrno;
+                localStorage.setItem("pwrNo", pwrNo);
+                // console.log("UPDATE PWR : ", localStorage.getItem("pwrNo"));
+                updateWeather();
+                update(false); // main & detail 함수
+            }
+
+            function submitReport(event) {
+                if (confirm("보고서를 다운로드 하시겠습니까?")) {
+                    // let form = document.getElementById('reportform');
+                    // form.submit();
+                    // setTimeout(function () {
+                    //     alert("서버에서 보고서 데이터 추출 중입니다.(백그라운드 작업) \r\n 추출이 완료되면 파일이 전송됩니다.");
+                    // }, 2000);
+
+                    let pwrno = $("input:radio[name=pwrno]:checked").val();
+                    let dataType = $("input:radio[name=dataType]:checked").val();
+                    report.reports(pwrno, dataType, nowDate);
+                }
+            }
+
+            $(document).ready(function() {
+                // initNavbarPosition();
+                activePwrNo();
+                updateWeather();
+                navbarTimer = setInterval(() => updateWeather(), 1000 * 60 * 1);
+            });
+
+            $(window).on("beforeunload", function() {
+                clearInterval(navbarTimer);
+            });
+
+        </script>
+    </th:block>
+
+</html>

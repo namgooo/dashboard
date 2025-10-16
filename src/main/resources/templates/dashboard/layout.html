@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      data-layout-mode="detached" data-bs-theme="dark" data-topbar-color="dark"
+      data-sidenav-size="full" data-layout-position="scrollable">
+    <head>
+        <meta charset="utf-8" />
+        <title>Grand Sun - Dash Board</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- App favicon -->
+<!--        <link rel="shortcut icon" href="/icons/favicon.ico">-->
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+        <link rel="/manifest" href="/site.webmanifest">
+        <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#5bbad5">
+        <meta name="msapplication-TileColor" content="#ffffff" />
+        <meta name="theme-color" content="#ffffff" />
+        <meta name="mobile-web-app-capable" content="yes">
+
+<!--        <th:block layout:fragment="header"></th:block>-->
+
+        <script src="https://code.jquery.com/jquery-latest.min.js"></script>
+
+        <!-- Datatables css -->
+        <link href="/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+        <link href="/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+        <link href="/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+        <link href="/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+        <link href="/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+        <link href="/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+        <!-- Theme Config Js -->
+        <script src="/assets/js/hyper-config.js"></script>
+
+        <!-- App css -->
+        <link href="/assets/css/app-modern.min.css" rel="stylesheet" type="text/css" id="app-style" />
+
+        <!-- Icons css -->
+        <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+
+        <link href="/css/style.css" rel="stylesheet" type="text/css" />
+
+        <meta name="description" content="(주)GRANDSUN 은 믿을 수 있는 국가대표 태양광 기업입니다. 그랜드썬은 고객님들에게 실시간 태양광 발전소 모니터링(대시보드) 웹서비스를 제공합니다." />
+        <meta name="keywords" content="태양광, GRANDSUN, 그랜드썬, 탄소중립, 태양광발전, 전력중개사업" />
+        <meta name="author" content="(주)GRANDSUN" />
+        <meta property="og:site_name" content="GrandSun Dashboard" />
+        <meta property="og:title" content="(주)GRANDSUN - 믿을 수 있는 국가대표 태양광 기업" />
+        <meta property="og:description" content="(주)GRANDSUN 은 믿을 수 있는 국가대표 태양광 기업입니다. 그랜드썬은 고객님들에게 실시간 태양광 발전소 모니터링(대시보드) 웹서비스를 제공합니다." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://dashboard.itsmore.co.kr/" />
+        <meta property="og:image" content="/images/thumbnail.png"/>
+        <meta property="og:description" content="GrandSun Dashboard" />
+    </head>
+    <body>
+        <div class="wrapper">
+            <th:block th:replace="~{dashboard/navbar::navbar}"></th:block>
+
+            <th:block layout:fragment="content"></th:block>
+
+
+
+            <!-- Vendor js -->
+            <script src="/assets/js/vendor.min.js"></script>
+
+            <!-- Code Highlight js -->
+            <script src="/assets/vendor/highlightjs/highlight.pack.min.js"></script>
+            <script src="/assets/vendor/clipboard/clipboard.min.js"></script>
+            <script src="/assets/js/hyper-syntax.js"></script>
+
+            <!-- Datatables js -->
+            <script src="/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+            <script src="/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+            <script src="/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+            <script src="/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+            <script src="/assets/vendor/datatables.net-fixedcolumns-bs5/js/fixedColumns.bootstrap5.min.js"></script>
+<!--            <script src="/assets/vendor/datatables.net-fixedcolumns/js/dataTables.fixedColumns.min.js"></script>-->
+<!--            <script src="/assets/vendor/datatables.net-fixedheader-bs5/js/fixedHeader.bootstrap5.min.js"></script>-->
+            <script src="/assets/vendor/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+            <script src="/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+            <script src="/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+            <script src="/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js"></script>
+            <script src="/assets/vendor/datatables.net-buttons/js/buttons.flash.min.js"></script>
+            <script src="/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
+            <script src="/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+            <script src="/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
+
+            <th:block layout:fragment="include"></th:block>
+
+            <!-- App js -->
+            <script src="/assets/js/app.min.js"></script>
+        </div>
+
+
+        <!-- Modal -->
+<!--        <div class="modal fade" id="staticBackdropNo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">-->
+<!--            <div class="modal-dialog modal-dialog-centered">-->
+<!--                <div class="modal-content">-->
+<!--                    <button class="btn btn-primary" type="button" disabled>-->
+<!--                        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>-->
+<!--                        Loading...-->
+<!--                    </button>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+        <script th:inline="javascript">
+            // Modal 관련 함수 작성
+            // ID 를 받아서 show, hide 하는 함수 작성
+            // 페이지에서는 그냥 실행만하면 되도록 하기.
+        </script>
+        <th:block layout:fragment="script"></th:block>
+    </body>
+<th:block layout:fragment="includecss"></th:block>
+</html>
